@@ -3891,7 +3891,7 @@ body {
           <div class="theo-wave-line" style="width: 30px; transform: translateY(18px); opacity: 0.80;"></div>
           <div class="theo-wave-line" style="width: 23px; transform: translateY(27px); opacity: 0.55;"></div>
           <div class="theo-active-title-wrap">
-            <span class="theo-active-title" id="theoActiveTitle">토스페이먼츠 코어 결제 & 대사 정산 플랫폼</span>
+            <span class="theo-active-title" id="theoActiveTitle">대형 어학교육 플랫폼 전면 리뉴얼</span>
           </div>
         </div>
 
@@ -3919,7 +3919,7 @@ body {
       <button type="button" class="theo-work-close-btn" onclick="closeTheoWorkCatalogue()">CLOSE ✕</button>
       <div class="theo-work-modal-inner">
         <div class="theo-work-header">
-          <h2 class="theo-work-heading">STUFF I SHIPPED (2020–2026)</h2>
+          <h2 class="theo-work-heading">STUFF I SHIPPED (2025–2026)</h2>
           <p class="theo-work-sub">Complete 9-Project Case Monograph Index · Click any project to open detailed retrospective</p>
         </div>
         <div class="theo-work-grid" id="theoWorkCatalogueGrid">
@@ -3965,7 +3965,7 @@ body {
                 <div class="exp-body">
                   <div class="exp-header-row">
                     <h4 class="exp-company">㈜디비컨설팅 (Divii Consulting)</h4>
-                    <span class="exp-period">2025.07 — 현재 (1년 2개월)</span>
+                    <span class="exp-period">2025.07 — 현재 (<span id="tenureDuration" data-since="2025-07">1년 5개월</span>)</span>
                   </div>
                   <div class="exp-role">매니저 (PM) · 국내 B2B 고객사 및 해외(인도) 개발팀 9인 프로젝트 총괄</div>
                   <div class="exp-desc-points">
@@ -4653,15 +4653,9 @@ body {
         <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body" id="modalContent">
-        <!-- ─── PHOTO SLOT: MODAL CASE STUDY DETAILED VIEW (1600 × 900px) ─── -->
+        <!-- Case study image: the box shows only when the opened case has an image -->
         <div class="photo-placeholder modal-photo-slot">
-          <!-- REPLACE src or dynamic via JS, e.g. src="./images/modal_case_study.png" -->
-          <img src="" alt="Detailed Case Study Visual" onload="if(this.getAttribute('src'))this.classList.add('loaded')" onerror="this.classList.remove('loaded')">
-          <div class="placeholder-inner">
-            <svg class="placeholder-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            <span class="placeholder-label">+ Detailed System Architecture / Case Study Photo</span>
-            <span class="placeholder-hint">Recommended: 1600 × 900px</span>
-          </div>
+          <img src="" alt="" onload="if(this.getAttribute('src'))this.classList.add('loaded')" onerror="this.classList.remove('loaded')">
         </div>
         <div class="modal-photo-caption" id="modalPhotoCaption" style="display:none; font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted); margin-top:-16px; margin-bottom:24px; padding:6px 12px; background:#f8fafc; border-left:2px solid var(--accent); border-radius:0 4px 4px 0; line-height:1.5;"></div>
         <div id="modalTextBody"></div>
@@ -4683,6 +4677,19 @@ body {
     }
     updateLiveClock();
     setInterval(updateLiveClock, 10000);
+
+    // ─── TENURE: calendar months since the start month (Seoul time). Static text stays as the no-JS fallback. ───
+    (function updateTenure() {
+      const el = document.getElementById("tenureDuration");
+      if (!el) return;
+      const [startYear, startMonth] = el.dataset.since.split("-").map(Number);
+      const seoulNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      const months = (seoulNow.getUTCFullYear() - startYear) * 12 + (seoulNow.getUTCMonth() + 1 - startMonth);
+      if (!(months > 0)) return;
+      const years = Math.floor(months / 12);
+      const rest = months % 12;
+      el.textContent = [years ? `${years}년` : "", rest ? `${rest}개월` : ""].filter(Boolean).join(" ");
+    })();
 
     // ─── CASE STUDY DATA (9 VERIFIED PROJECTS) ───
     const CASE_DATA = [
@@ -5966,88 +5973,89 @@ body {
        THEO NOLAN EXACT 3D RING PHYSICS & INTERACTION ENGINE
        ═══════════════════════════════════════════════════════════════════ */
     (function() {
-      // 9 Core Project Specifications
+      // 9 projects, in the order of the "FULL PRODUCT MATRIX" (01–09).
+      // Titles, categories and metrics repeat that matrix; caseIndex points at the matching CASE_DATA entry.
       const PROJECTS = [
         {
           caseIndex: 0,
           slot: "01",
-          cat: "AI SEARCH & RAG",
+          cat: "EduTech B2B",
           status: "ACTIVE",
-          title: "VoyagerX AI 에이전틱 리서치 & RAG 오케스트레이터",
-          metric: "P99 < 120ms · 99.99% 가동률 · 정합성 99.4%",
-          svg: `<svg viewBox="0 0 240 80"><circle cx="40" cy="40" r="16" fill="#fff" stroke="#ff3b00" stroke-width="2"/><circle cx="120" cy="40" r="19" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><circle cx="200" cy="40" r="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><path d="M56 40 L101 40 M139 40 L184 40" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/><text x="40" y="44" fill="#0f172a" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">RAG</text><text x="120" y="44" fill="#1e40af" font-family="monospace" font-size="9.5" font-weight="700" text-anchor="middle">ROUTER</text><text x="200" y="44" fill="#15803d" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">EVAL</text></svg>`
-        },
-        {
-          caseIndex: 1,
-          slot: "02",
-          cat: "FINTECH · CORE RAILS",
-          status: "COMPLETED",
-          title: "토스페이먼츠 코어 결제 & 대사 정산 플랫폼",
-          metric: "일 1,200만 건 정산 무결점 · 대사 불일치 0.001%",
-          svg: `<svg viewBox="0 0 240 80"><rect x="25" y="20" width="80" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><rect x="135" y="20" width="80" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/><path d="M105 40 L135 40" stroke="#2563eb" stroke-width="2"/><polygon points="135,40 128,36 128,44" fill="#2563eb"/><text x="65" y="44" fill="#1e40af" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">PAYMENT</text><text x="175" y="44" fill="#15803d" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">LEDGER</text></svg>`
+          title: "대형 어학교육 플랫폼 전면 리뉴얼",
+          metric: "99.88% 데이터 이관 · 101/142건 QA 종결",
+          svg: `<svg viewBox="0 0 240 80"><path d="M30 60 L75 25 L120 45 L165 20 L210 50" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="20" r="4.5" fill="#d97706"/><text x="35" y="24" fill="#64748b" font-family="monospace" font-size="8" font-weight="600">455K RECORDS</text><text x="165" y="70" fill="#b45309" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">99.88% MIGRATED</text></svg>`
         },
         {
           caseIndex: 2,
+          slot: "02",
+          cat: "PropTech Ops",
+          status: "MAINTAINED",
+          title: "서울 도심 대형 복합빌딩 A (센터필드) 통합 운영",
+          metric: "5 Surfaces 상시 운영 · 조용한 실패 모니터링 수립",
+          svg: `<svg viewBox="0 0 240 80"><rect x="30" y="16" width="180" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/><path d="M30 32 L210 32 M90 32 L90 64 M150 32 L150 64" stroke="#d8b4fe" stroke-width="1"/><text x="60" y="50" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">WEB · APP</text><text x="120" y="50" fill="#7e22ce" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">5 SURFACES</text><text x="180" y="50" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">KIOSK · BE</text></svg>`
+        },
+        {
+          caseIndex: 8,
           slot: "03",
-          cat: "B2B ENTERPRISE · SAAS",
-          status: "COMPLETED",
-          title: "엔터프라이즈 멀티테넌트 고객 포털 & 권한 엔진",
-          metric: "40개 고객사 0→1 마이그레이션 · 이탈률 0%",
-          svg: `<svg viewBox="0 0 240 80"><rect x="30" y="16" width="180" height="48" rx="6" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/><path d="M30 32 L210 32 M90 32 L90 64 M150 32 L150 64" stroke="#d8b4fe" stroke-width="1"/><text x="60" y="50" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">TENANT A</text><text x="120" y="50" fill="#7e22ce" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">RBAC GATE</text><text x="180" y="50" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">TENANT B</text></svg>`
+          cat: "PropTech Ops",
+          status: "MAINTAINED",
+          title: "서울 도심 대형 복합빌딩 B (그랑서울) 운영 & 계약 연장",
+          metric: "+1 Year 유지보수 계약 연장 · 오픈 D-2 완결",
+          svg: `<svg viewBox="0 0 240 80"><rect x="35" y="20" width="75" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/><rect x="130" y="20" width="75" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/><text x="72" y="44" fill="#15803d" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">KIOSK D-2</text><text x="167" y="44" fill="#15803d" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">+1 YEAR</text></svg>`
         },
         {
           caseIndex: 3,
           slot: "04",
-          cat: "SMART BUILDING · IOT",
+          cat: "Telecom AI",
           status: "COMPLETED",
-          title: "서울 도심 대형 프라임 오피스 A (타워 8)",
-          metric: "센서 3,200대 실시간 스트림 관제 · 응답속도 < 80ms",
-          svg: `<svg viewBox="0 0 240 80"><path d="M30 60 L75 25 L120 45 L165 20 L210 50" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="20" r="4.5" fill="#d97706"/><text x="35" y="24" fill="#64748b" font-family="monospace" font-size="8" font-weight="600">3,200 SENSORS</text><text x="165" y="70" fill="#b45309" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">&lt; 80ms MQTT</text></svg>`
+          title: "대형 통신사 AI B2B 서비스 (A.dot biz) 브릿지 PM",
+          metric: "4 Months 3자 협업 마일스톤 완결",
+          svg: `<svg viewBox="0 0 240 80"><circle cx="40" cy="40" r="16" fill="#fff" stroke="#ff3b00" stroke-width="2"/><circle cx="120" cy="40" r="19" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><circle cx="200" cy="40" r="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/><path d="M56 40 L101 40 M139 40 L184 40" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/><text x="40" y="43" fill="#0f172a" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">CLIENT</text><text x="120" y="43" fill="#1e40af" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">BRIDGE</text><text x="200" y="43" fill="#15803d" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">DEV</text></svg>`
         },
         {
           caseIndex: 4,
           slot: "05",
-          cat: "DATA PLATFORM · PIPELINE",
-          status: "COMPLETED",
-          title: "실시간 데이터 웨어하우스 & 이벤트 파이프라인",
-          metric: "초당 45,000건 이벤트 무손실 처리 · 파티셔닝 최적화",
-          svg: `<svg viewBox="0 0 240 80"><rect x="30" y="22" width="46" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><rect x="97" y="22" width="46" height="36" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/><rect x="164" y="22" width="46" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><path d="M76 40 L97 40 M143 40 L164 40" stroke="#94a3b8" stroke-width="1.5"/><text x="53" y="44" fill="#15803d" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">KAFKA</text><text x="120" y="44" fill="#0e7490" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">PARQUET</text><text x="187" y="44" fill="#15803d" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">CLICKH</text></svg>`
+          cat: "Senior Care",
+          status: "ACTIVE",
+          title: "시니어 돌봄 서비스 앱 (송연돌봄) 스토어 출시 & 이관",
+          metric: "3회 반려 해결 · Google Play 정식 출시 완료",
+          svg: `<svg viewBox="0 0 240 80"><rect x="25" y="20" width="80" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/><rect x="135" y="20" width="80" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/><path d="M105 40 L135 40" stroke="#2563eb" stroke-width="2"/><polygon points="135,40 128,36 128,44" fill="#2563eb"/><text x="65" y="44" fill="#1e40af" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">3 REJECTS</text><text x="175" y="44" fill="#15803d" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">PLAY LIVE</text></svg>`
         },
         {
           caseIndex: 5,
           slot: "06",
-          cat: "GLOBAL E-COMMERCE · PIM",
-          status: "COMPLETED",
-          title: "글로벌 화장품 PIM 정합성 게이트 & 정산",
-          metric: "사전 정합성 룰 32종 · MD 3분할 정산 결함 0건",
-          svg: `<svg viewBox="0 0 240 80"><rect x="25" y="20" width="190" height="40" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/><path d="M25 33 L215 33 M85 20 L85 60 M150 20 L150 60" stroke="#99f6e4" stroke-width="1"/><text x="55" y="48" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">MD A</text><text x="117" y="48" fill="#0f766e" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">SPLIT (33%)</text><text x="182" y="48" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">MD C</text></svg>`
+          cat: "Beauty PIM",
+          status: "ACTIVE",
+          title: "글로벌 화장품 PIM 플랫폼 (YJN) 신규 구축",
+          metric: "v2 승인 완료 · 사전 정합성 게이트 · MD 3분할",
+          svg: `<svg viewBox="0 0 240 80"><rect x="25" y="20" width="190" height="40" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/><path d="M25 33 L215 33 M85 20 L85 60 M150 20 L150 60" stroke="#99f6e4" stroke-width="1"/><text x="55" y="48" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">V2 APPROVED</text><text x="117" y="48" fill="#0f766e" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">ERD GATE</text><text x="182" y="48" fill="#64748b" font-family="monospace" font-size="8" text-anchor="middle">MD 3-TIER</text></svg>`
         },
         {
           caseIndex: 6,
           slot: "07",
-          cat: "INTERNAL SAAS · UTILITY",
+          cat: "Internal SaaS",
           status: "COMPLETED",
-          title: "사내 솔루션 (Exitmaker) 단기 스프린트 런칭",
-          metric: "2개월 단기 스프린트 기획 및 런칭 · 최종 승인 100%",
-          svg: `<svg viewBox="0 0 240 80"><path d="M30 55 L70 25 L120 45 L170 25 L210 55" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="25" r="4.5" fill="#ea580c"/><text x="35" y="24" fill="#64748b" font-family="monospace" font-size="8" font-weight="600">2-MONTH SPRINT</text><text x="155" y="68" fill="#c2410c" font-family="monospace" font-size="8.5" font-weight="700">MVP LAUNCH</text></svg>`
+          title: "사내 솔루션 (Exitmaker) 신규 기획 및 런칭",
+          metric: "2 Months 기획~런칭 풀사이클 완결",
+          svg: `<svg viewBox="0 0 240 80"><path d="M30 55 L70 25 L120 45 L170 25 L210 55" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="25" r="4.5" fill="#ea580c"/><text x="35" y="24" fill="#64748b" font-family="monospace" font-size="8" font-weight="600">2-MONTH SPRINT</text><text x="155" y="68" fill="#c2410c" font-family="monospace" font-size="8.5" font-weight="700">LAUNCH</text></svg>`
         },
         {
           caseIndex: 7,
           slot: "08",
-          cat: "FANDOM COMMERCE · QA",
+          cat: "Commerce QA",
           status: "COMPLETED",
-          title: "팬덤 커머스 (래딕스) 무명세 레거시 역기획 QA",
-          metric: "107개 화면 역추적 QA · 결제 결함 14건 현업 조치",
-          svg: `<svg viewBox="0 0 240 80"><path d="M30 25 L210 25 M30 40 L160 40 M30 55 L185 55" stroke="#db2777" stroke-width="2.2" stroke-linecap="round"/><circle cx="160" cy="40" r="4.5" fill="#db2777"/><text x="172" y="44" fill="#be185d" font-family="monospace" font-size="8.5" font-weight="700">107 SCREENS</text></svg>`
+          title: "팬덤 커머스 플랫폼 (래딕스) 역기획 QA & 결제 지원",
+          metric: "역기획 QA · 무명세 레거시 기준표 수립",
+          svg: `<svg viewBox="0 0 240 80"><path d="M30 25 L210 25 M30 40 L160 40 M30 55 L185 55" stroke="#db2777" stroke-width="2.2" stroke-linecap="round"/><circle cx="160" cy="40" r="4.5" fill="#db2777"/><text x="172" y="44" fill="#be185d" font-family="monospace" font-size="8.5" font-weight="700">QA BASELINE</text></svg>`
         },
         {
-          caseIndex: 8,
+          caseIndex: 1,
           slot: "09",
-          cat: "PRIME COMMERCIAL · IOT",
-          status: "MAINTAINED",
-          title: "서울 도심 대형 복합빌딩 B (그랑서울)",
-          metric: "로비 DID 키오스크 100% 무중단 유지 · 계약 1년 연장",
-          svg: `<svg viewBox="0 0 240 80"><rect x="35" y="20" width="75" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/><rect x="130" y="20" width="75" height="40" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/><text x="72" y="44" fill="#15803d" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">LOBBY DID</text><text x="167" y="44" fill="#15803d" font-family="monospace" font-size="8.5" font-weight="700" text-anchor="middle">KIOSK +1YR</text></svg>`
+          cat: "Personal Lab",
+          status: "SELF-LED",
+          title: "PM 업무 자동화 에이전트 조직 구축 및 '언러닝'",
+          metric: "670회/일 → On-Demand · 규칙 40개 · 스킬 21개",
+          svg: `<svg viewBox="0 0 240 80"><rect x="30" y="22" width="46" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><rect x="97" y="22" width="46" height="36" rx="4" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/><rect x="164" y="22" width="46" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><path d="M76 40 L97 40 M143 40 L164 40" stroke="#94a3b8" stroke-width="1.5"/><text x="53" y="44" fill="#15803d" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">12 LANES</text><text x="120" y="44" fill="#0e7490" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">670/DAY</text><text x="187" y="44" fill="#15803d" font-family="monospace" font-size="7.5" font-weight="700" text-anchor="middle">ON-DEMAND</text></svg>`
         }
       ];
 
